@@ -1,4 +1,6 @@
+import { useContext } from "react"
 import { Route, Routes } from "react-router-dom"
+import { PharmacyContext } from "./contexts/PharmacyContext"
 import { Navigation } from "./Navigation"
 import { Dashboard } from "./pages/Dashboard"
 import { Medicines } from "./pages/Medicines"
@@ -12,10 +14,22 @@ import { Prescriptions } from "./pages/Prescriptions"
 import { Sales } from "./pages/Sales"
 
 function App() {
+  const { loading, error } = useContext(PharmacyContext)
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Navigation />
       <main className="ml-64 flex-1 p-8">
+        {error && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            Could not reach the backend API: {error}. Make sure the pharmatrack-backend server is running.
+          </div>
+        )}
+        {loading && (
+          <div className="mb-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500">
+            Loading data…
+          </div>
+        )}
         <Routes>
           <Route element={<Dashboard />} path="/" />
           <Route element={<Medicines />} path="/medicines" />
