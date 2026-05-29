@@ -1,13 +1,6 @@
 import { Router } from 'express';
 
-/**
- * Builds a standard REST router for a controller:
- *   GET    /          -> list
- *   POST   /          -> create
- *   GET    /:id       -> read one
- *   PUT    /:id       -> update
- *   DELETE /:id       -> delete
- */
+
 export function crudRouter(controller) {
   const router = Router();
   router.get('/', controller.getAll);

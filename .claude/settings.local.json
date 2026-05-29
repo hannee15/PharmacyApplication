@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Hana\\\\Downloads\\\\pharma-track\" -Recurse -Force)",
-      "Bash(Select-Object -First 100)",
-      "Bash(Format-Table FullName)"
-    ]
-  }
-}

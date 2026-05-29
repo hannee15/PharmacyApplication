@@ -1,7 +1,4 @@
-/**
- * Operational errors that the API knows how to translate into HTTP responses.
- * Anything that is NOT an AppError is treated as an unexpected 500.
- */
+
 export class AppError extends Error {
   constructor(message, statusCode = 500) {
     super(message);

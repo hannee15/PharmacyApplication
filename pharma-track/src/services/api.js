@@ -1,17 +1,4 @@
-// PharmaTrack API client.
-//
-// Points the React frontend at the pharmatrack-backend REST API. The backend
-// already returns/accepts the same camelCase shapes used in PharmacyContext
-// (id, name, categoryId, ...), so wiring is a drop-in.
-//
-// To switch the app from in-memory state to the live API, in PharmacyContext.jsx:
-//   1. import { api } from "../services/api";
-//   2. start each list empty:           const [medicines, setMedicines] = useState([]);
-//   3. load on mount:                    useEffect(() => { api.medicines.list().then(setMedicines); }, []);
-//   4. in add/update/delete handlers, call api.<resource>.create/update/remove
-//      and refresh local state from the result.
-//
-// Configure the base URL with VITE_API_URL in the frontend's .env if needed.
+
 
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 

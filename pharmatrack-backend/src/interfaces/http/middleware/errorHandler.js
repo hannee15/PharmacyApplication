@@ -1,7 +1,6 @@
-/* eslint-disable no-unused-vars */
+
 import { AppError } from '../../../shared/errors.js';
 
-// Common SQL Server error numbers -> friendly HTTP responses.
 const SQL_ERROR_MAP = {
   2627: { status: 409, message: 'A record with this value already exists (unique constraint).' },
   2601: { status: 409, message: 'A record with this value already exists (unique index).' },
@@ -12,10 +11,6 @@ const SQL_ERROR_MAP = {
   },
 };
 
-/**
- * Centralized error handler. Must keep the 4-arg signature so Express
- * recognizes it as error-handling middleware.
- */
 export function errorHandler(err, req, res, next) {
   if (err && SQL_ERROR_MAP[err.number]) {
     const mapped = SQL_ERROR_MAP[err.number];

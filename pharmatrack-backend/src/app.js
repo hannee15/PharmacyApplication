@@ -6,7 +6,6 @@ import { buildApiRouter } from './interfaces/http/routes.js';
 import { notFound } from './interfaces/http/middleware/notFound.js';
 import { errorHandler } from './interfaces/http/middleware/errorHandler.js';
 
-/** Builds and configures the Express application (no DB connection here). */
 export function createApp() {
   const app = express();
 

@@ -17,7 +17,6 @@ export const PharmacyProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Load all resources from the backend once, on mount.
   useEffect(() => {
     let cancelled = false;
 
@@ -58,7 +57,6 @@ export const PharmacyProvider = ({ children }) => {
     return () => { cancelled = true; };
   }, []);
 
-  // Helpers
   const getCategoryName = (id) => categories.find(c => c.id === id)?.name || "—";
   const getSupplierName = (id) => suppliers.find(s => s.id === id)?.name || "—";
   const getMedicineName = (id) => medicines.find(m => m.id === id)?.name || "—";
@@ -66,8 +64,6 @@ export const PharmacyProvider = ({ children }) => {
   const getDoctorName = (id) => { const d = doctors.find(d => d.id === id); return d ? `${d.name} ${d.surname}` : "—"; };
   const getPharmacistName = (id) => { const ph = pharmacists.find(p => p.id === id); return ph ? `${ph.name} ${ph.surname}` : "—"; };
 
-  // Maps each state setter to its API resource, so the existing
-  // addRecord/deleteRecord(setter, records, ...) call sites work unchanged.
   const apiBySetter = new Map([
     [setMedicines, api.medicines],
     [setPatients, api.patients],
@@ -80,8 +76,6 @@ export const PharmacyProvider = ({ children }) => {
     [setSales, api.sales],
   ]);
 
-  // Create via the API, then reflect the saved record (with its real DB id)
-  // in local state.
   const addRecord = async (setter, records, newItem) => {
     const resource = apiBySetter.get(setter);
     if (!resource) return;
@@ -93,8 +87,6 @@ export const PharmacyProvider = ({ children }) => {
       alert(`Could not save: ${err.message}`);
     }
   };
-
-  // Delete via the API, then remove from local state.
   const deleteRecord = async (setter, records, id) => {
     const resource = apiBySetter.get(setter);
     if (!resource) return;

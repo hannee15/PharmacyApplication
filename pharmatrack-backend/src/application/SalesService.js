@@ -2,12 +2,7 @@ import { NotFoundError, ValidationError } from '../shared/errors.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/**
- * Service for the Sales aggregate. Validates the header + line items,
- * derives totalAmount from the items when not supplied, and merges partial
- * updates with the existing record. Exposes the same contract as BaseService
- * so it can reuse the generic controller/router.
- */
+
 export class SalesService {
   constructor(repository) {
     this.repository = repository;

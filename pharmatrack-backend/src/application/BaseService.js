@@ -1,18 +1,11 @@
 import { NotFoundError, ValidationError } from '../shared/errors.js';
 
-/**
- * Application service for a generic entity. Holds business rules
- * (validation, existence checks) and orchestrates the repository.
- * Exposes the contract the HTTP controllers depend on:
- * list / get / create / update / remove.
- */
+
 export class BaseService {
   constructor(repository, definition) {
     this.repository = repository;
     this.def = definition;
   }
-
-  /** Checks required fields are present (skipped for partial PATCH/PUT updates). */
   _validate(data, { partial }) {
     if (partial) return;
     const errors = [];
@@ -42,13 +35,13 @@ export class BaseService {
   }
 
   async update(id, data) {
-    await this.get(id); // 404 if missing
+    await this.get(id); 
     this._validate(data, { partial: true });
     return this.repository.update(id, data);
   }
 
   async remove(id) {
-    await this.get(id); // 404 if missing
+    await this.get(id); 
     await this.repository.remove(id);
   }
 }

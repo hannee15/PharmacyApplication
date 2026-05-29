@@ -1,10 +1,5 @@
 import { asyncHandler } from '../../shared/asyncHandler.js';
 
-/**
- * Thin HTTP adapter over a service. Translates requests into service calls
- * and service results into REST responses. Any service that implements
- * list/get/create/update/remove can be wrapped here (including SalesService).
- */
 export class BaseController {
   constructor(service) {
     this.service = service;
