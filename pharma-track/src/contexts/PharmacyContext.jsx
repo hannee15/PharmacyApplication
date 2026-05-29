@@ -23,7 +23,7 @@ const initialDoctors = [
 
 const initialPharmacists = [
   { id: 1, name: "Xhemile", surname: "Zeqiri", address: "ul. Ilinden 22, Skopje", phone: "070-555-666", licenseNumber: "PH-001", hireDate: "2020-01-15", yearsExperience: 5 },
-  { id: 2, name: "Semra", surname: "Useini", address: "ul. Makedonija 3, Skopje", phone: "070-777-888", licenseNumber: "PH-002", hireDate: "2018-06-01", yearsExperience: 7 },
+  { id: 2, name: "Era", surname: "Fejzullai", address: "ul. Makedonija 3, Skopje", phone: "070-777-888", licenseNumber: "PH-002", hireDate: "2018-06-01", yearsExperience: 7 },
 ];
 
 const initialSuppliers = [
